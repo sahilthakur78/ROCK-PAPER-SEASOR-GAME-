@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Rock Paper Scissors</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* General Setup */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; 
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); /* Darker, richer gradient */
+            background-size: 400% 400%; 
+            animation: backgroundShift 25s ease infinite; /* Slowed down animation */
+            position: relative; 
+            perspective: 1000px; 
+            color: #eee; 
+        }
+
+        /* Background Animation */
+        @keyframes backgroundShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Game Container - High Transparency */
+        .game-container {
+            background: rgba(255, 255, 255, 0.2); /* Very high transparency */
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.3); /* Glass effect border */
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5); 
+            text-align: center;
+            width: 400px; 
+            max-width: 90%;
+            position: relative;
+            z-index: 100; /* Ensure this is on top */
+            color: #fff; /* White text for better contrast on transparent box */
+            backdrop-filter: blur(8px); /* Stronger blur for glass effect */
+        }
+
+        h1 {
+            color: #fdbb2d; /* Gold accent color */
+            margin-bottom: 25px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            margin-bottom: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.5);
+            border-radius: 10px;
+            font-weight: bold;
+            background-color: rgba(0, 0, 0, 0.3); /* Dark transparent score box */
+        }
+        
+        /* Game Buttons (Signs) */
+        .choices {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+
+        .choice-btn {
+            /* We are using the FA icons inside the button, but styling the button aggressively */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 15px 10px;
+            width: 100px; /* Fixed width for uniformity */
+            cursor: pointer;
+            border: none;
+            border-radius: 10px;
+            background-color: #fdbb2d; /* Gold color */
+            color: #1a2a6c; /* Dark text/icon color */
+            box-shadow: 0 6px #e5a400; /* 3D effect shadow */
+            transition: all 0.1s;
+        }
+
+        .choice-btn i {
+            font-size: 3em; /* Icon size */
+            margin-bottom: 5px;
+        }
+        
+        .choice-btn span {
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .choice-btn:active {
+            box-shadow: 0 2px #e5a400;
+            transform: translateY(4px); /* Press animation */
+        }
+        
+        /* Result and Info Text */
+        #result-message {
+            font-size: 28px;
+            margin-top: 20px;
+            font-weight: bold;
+            min-height: 35px;
+            color: #fff;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+        }
+
+        #computer-choice-display {
+            font-size: 20px;
+            margin-top: 10px;
+            color: #ccc;
+        }
+
+        /* Result colors */
+        .win { color: #50fa7b; text-shadow: 0 0 10px #50fa7b; } 
+        .lose { color: #ff5555; text-shadow: 0 0 10px #ff5555; } 
+        .draw { color: #ffb86c; text-shadow: 0 0 10px #ffb86c; } 
+
+        /* ------------------------------------- */
+        /* Moving Background Elements (Denser and Complex Motion) */
+        /* ------------------------------------- */
+        .floating-element {
+            position: absolute;
+            font-size: 4em; 
+            opacity: 0.08; /* Even subtler to prevent clutter */
+            pointer-events: none; 
+            animation-iteration-count: infinite;
+            animation-timing-function: linear; 
+            z-index: 1; 
+            color: #fff; 
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+        }
+
+        /* Keyframes for complex movement (reused) */
+        @keyframes complexFloat {
+            0% { transform: translate3d(0, 0, 0) rotateY(0deg); }
+            25% { transform: translate3d(15vw, 25vh, 100px) rotateY(90deg) rotateX(10deg); }
+            50% { transform: translate3d(30vw, 50vh, 0) rotateY(180deg); }
+            75% { transform: translate3d(45vw, 25vh, -100px) rotateY(270deg) rotateX(-10deg); }
+            100% { transform: translate3d(60vw, 0, 0) rotateY(360deg); }
+        }
+        
+        @keyframes oscillateY {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-element" style="top: 5%; left: 5%; animation: complexFloat 30s linear infinite alternate, oscillateY 5s ease-in-out infinite;"><i class="fa-solid fa-hand-rock"></i></div>
+    <div class="floating-element" style="top: 60%; right: 10%; animation: complexFloat 35s linear infinite alternate-reverse, oscillateY 6s ease-in-out infinite; animation-delay: 5s;"><i class="fa-solid fa-hand"></i></div>
+    <div class="floating-element" style="bottom: 5%; left: 30%; animation: complexFloat 25s linear infinite alternate, oscillateY 7s ease-in-out infinite; animation-delay: 10s;"><i class="fa-solid fa-hand-scissors"></i></div>
+    <div class="floating-element" style="top: 25%; right: 5%; animation: complexFloat 40s linear infinite alternate-reverse, oscillateY 4s ease-in-out infinite; animation-delay: 2s; font-size: 5em;"><i class="fa-solid fa-hand-rock"></i></div>
+    <div class="floating-element" style="bottom: 10%; right: 40%; animation: complexFloat 33s linear infinite alternate, oscillateY 6.5s ease-in-out infinite; animation-delay: 8s; font-size: 7em;"><i class="fa-solid fa-hand"></i></div>
+    <div class="floating-element" style="top: 15%; left: 70%; animation: complexFloat 28s linear infinite alternate, oscillateY 5.5s ease-in-out infinite; animation-delay: 15s; font-size: 3em;"><i class="fa-solid fa-hand-scissors"></i></div>
+
+    <div class="floating-element" style="bottom: 20%; left: 5%; animation: complexFloat 32s linear infinite alternate-reverse, oscillateY 4.5s ease-in-out infinite; animation-delay: 1s;"><i class="fa-solid fa-hand"></i></div>
+    <div class="floating-element" style="top: 40%; right: 25%; animation: complexFloat 27s linear infinite alternate, oscillateY 7.5s ease-in-out infinite; animation-delay: 6s; font-size: 6em;"><i class="fa-solid fa-hand-scissors"></i></div>
+    <div class="floating-element" style="bottom: 40%; left: 70%; animation: complexFloat 38s linear infinite alternate-reverse, oscillateY 8s ease-in-out infinite; animation-delay: 12s;"><i class="fa-solid fa-hand-rock"></i></div>
+    <div class="floating-element" style="top: 80%; left: 50%; animation: complexFloat 29s linear infinite alternate, oscillateY 3.5s ease-in-out infinite; animation-delay: 3s; font-size: 3.5em;"><i class="fa-solid fa-hand-paper"></i></div>
+    <div class="floating-element" style="bottom: 70%; right: 55%; animation: complexFloat 36s linear infinite alternate-reverse, oscillateY 5.2s ease-in-out infinite; animation-delay: 18s; font-size: 4.5em;"><i class="fa-solid fa-hand-scissors"></i></div>
+    <div class="floating-element" style="top: 50%; left: 45%; animation: complexFloat 26s linear infinite alternate, oscillateY 6.8s ease-in-out infinite; animation-delay: 9s; font-size: 7.5em;"><i class="fa-solid fa-hand-rock"></i></div>
+    
+    <div class="game-container">
+        <h1>Rock, Paper, Scissors</h1>
+
+        <div class="score-board">
+            <div id="user-score">Player: 0</div>
+            <div id="computer-score">Computer: 0</div>
+        </div>
+
+        <div class="choices">
+            <button id="rock" class="choice-btn">
+                <i class="fa-solid fa-hand-rock"></i>
+                <span>ROCK</span>
+            </button>
+            <button id="paper" class="choice-btn">
+                <i class="fa-solid fa-hand"></i>
+                <span>PAPER</span>
+            </button>
+            <button id="scissors" class="choice-btn">
+                <i class="fa-solid fa-hand-scissors"></i>
+                <span>SCISSORS</span>
+            </button>
+        </div>
+
+        <div id="result-message">Pick a move to start!</div>
+        <div id="computer-choice-display">Computer chose: ?</div>
+    </div>
+
+    <script>
+        // Game state variables
+        let userScore = 0;
+        let computerScore = 0;
+        const choices = ['rock', 'paper', 'scissors'];
+
+        // DOM elements for display
+        const userScoreDisplay = document.getElementById('user-score');
+        const computerScoreDisplay = document.getElementById('computer-score');
+        const resultMessage = document.getElementById('result-message');
+        const computerChoiceDisplay = document.getElementById('computer-choice-display');
+        const choiceButtons = document.querySelectorAll('.choice-btn');
+
+        // Function to get the computer's random choice
+        function getComputerChoice() {
+            const randomIndex = Math.floor(Math.random() * 3);
+            return choices[randomIndex];
+        }
+
+        // Function to determine the winner
+        function determineWinner(userChoice, computerChoice) {
+            if (userChoice === computerChoice) {
+                return 'draw';
+            } else if (
+                (userChoice === 'rock' && computerChoice === 'scissors') ||
+                (userChoice === 'paper' && computerChoice === 'rock') ||
+                (userChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                return 'win';
+            } else {
+                return 'lose';
+            }
+        }
+
+        // Function to update the display and scores
+        function updateGame(userChoice, computerChoice, result) {
+            // 1. Update the computer's choice display
+            computerChoiceDisplay.textContent = `Computer chose: ${computerChoice.toUpperCase()}`;
+
+            // 2. Update scores and result message
+            resultMessage.classList.remove('win', 'lose', 'draw'); // Clear previous class
+
+            if (result === 'win') {
+                userScore++;
+                resultMessage.textContent = `You WIN! ${userChoice.toUpperCase()} beats ${computerChoice.toUpperCase()}`;
+                resultMessage.classList.add('win');
+            } else if (result === 'lose') {
+                computerScore++;
+                resultMessage.textContent = `You LOSE! ${computerChoice.toUpperCase()} beats ${userChoice.toUpperCase()}`;
+                resultMessage.classList.add('lose');
+            } else { // draw
+                resultMessage.textContent = `It's a DRAW! You both chose ${userChoice.toUpperCase()}`;
+                resultMessage.classList.add('draw');
+            }
+
+            // 3. Update score board
+            userScoreDisplay.textContent = `Player: ${userScore}`;
+            computerScoreDisplay.textContent = `Computer: ${computerScore}`;
+        }
+
+        // Main game function executed when a button is clicked
+        function playGame(userChoice) {
+            const computerChoice = getComputerChoice();
+            const result = determineWinner(userChoice, computerChoice);
+            updateGame(userChoice, computerChoice, result);
+        }
+
+        // Add event listeners to all choice buttons
+        choiceButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const userChoice = button.id; // The button ID is 'rock', 'paper', or 'scissors'
+                playGame(userChoice);
+            });
+        });
+    </script>
+</body>
+</html>
